@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Intelligence - Cyber Intelligence House</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        cyber: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' },
+                        dark: { 100: '#1e293b', 200: '#1a2234', 300: '#151c2c', 400: '#111827', 500: '#0d1117' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-border { background: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%); }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .sidebar-link:hover { background: linear-gradient(90deg, rgba(20, 184, 166, 0.1) 0%, transparent 100%); }
+        .sidebar-link.active { background: linear-gradient(90deg, rgba(20, 184, 166, 0.2) 0%, transparent 100%); border-left: 3px solid #14b8a6; }
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="bg-dark-500 text-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-dark-300 border-r border-gray-800 flex flex-col">
+            <div class="p-6 border-b border-gray-800">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-10 h-10 gradient-border rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-white">CIH</h1>
+                        <p class="text-xs text-gray-400">Cyber Intelligence</p>
+                    </div>
+                </a>
+            </div>
+            <nav class="flex-1 p-4 space-y-1">
+                <a href="index.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+                    Dashboard
+                </a>
+                <a href="threats.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    Threat Intel
+                </a>
+                <a href="clients.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Clients
+                </a>
+                <a href="reports.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Reports
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-dark-300/80 backdrop-blur-sm border-b border-gray-800 sticky top-0 z-10">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div>
+                        <h2 class="text-xl font-semibold text-white">Threat Intelligence</h2>
+                        <p class="text-sm text-gray-400">Real-time threat monitoring and analysis</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="flex items-center gap-2 text-green-400 text-sm">
+                            <span class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></span>
+                            Live Monitoring
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-6">
+                <!-- Threat Level Banner -->
+                <div class="mb-6 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-500/30 rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-yellow-500/20 flex items-center justify-center">
+                                <span class="text-2xl font-bold text-yellow-400">3</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">Current Threat Level: ELEVATED</h3>
+                                <p class="text-sm text-gray-400">Increased phishing activity detected in financial sector</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded text-xs">LOW</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded text-xs">GUARDED</span>
+                            <span class="px-3 py-1 bg-yellow-500 text-black rounded text-xs font-medium">ELEVATED</span>
+                            <span class="px-3 py-1 bg-orange-500/20 text-orange-400 rounded text-xs">HIGH</span>
+                            <span class="px-3 py-1 bg-red-500/20 text-red-400 rounded text-xs">SEVERE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Active Threats</p>
+                                <p class="text-2xl font-bold text-red-400">127</p>
+                            </div>
+                            <div class="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">IOCs Detected</p>
+                                <p class="text-2xl font-bold text-orange-400">3,847</p>
+                            </div>
+                            <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Blocked IPs</p>
+                                <p class="text-2xl font-bold text-cyber-400">12,459</p>
+                            </div>
+                            <div class="w-10 h-10 bg-cyber-500/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-cyber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Malware Samples</p>
+                                <p class="text-2xl font-bold text-purple-400">892</p>
+                            </div>
+                            <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Map -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Attack Origins Chart -->
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="text-lg font-semibold text-white mb-4">Attack Origins (Last 24h)</h3>
+                        <canvas id="originsChart" height="250"></canvas>
+                    </div>
+
+                    <!-- Attack Types Chart -->
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="text-lg font-semibold text-white mb-4">Attack Types Distribution</h3>
+                        <canvas id="attackTypesChart" height="250"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Threats Table -->
+                <div class="glass-card rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-white">Recent Threat Detections</h3>
+                        <div class="flex items-center gap-3">
+                            <select class="bg-dark-400 border border-gray-700 rounded-lg px-3 py-1 text-sm text-gray-300 focus:outline-none focus:border-cyber-500">
+                                <option>All Severities</option>
+                                <option>Critical</option>
+                                <option>High</option>
+                                <option>Medium</option>
+                                <option>Low</option>
+                            </select>
+                            <button class="px-4 py-1.5 bg-cyber-500 hover:bg-cyber-600 text-white rounded-lg text-sm font-medium transition-colors">
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="text-left text-gray-400 text-sm border-b border-gray-700">
+                                    <th class="pb-3 font-medium">Threat ID</th>
+                                    <th class="pb-3 font-medium">Type</th>
+                                    <th class="pb-3 font-medium">Source</th>
+                                    <th class="pb-3 font-medium">Target</th>
+                                    <th class="pb-3 font-medium">Severity</th>
+                                    <th class="pb-3 font-medium">Status</th>
+                                    <th class="pb-3 font-medium">Detected</th>
+                                    <th class="pb-3 font-medium">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr class="border-b border-gray-800">
+                                    <td class="py-4 font-mono text-cyber-400">TH-2026-0847</td>
+                                    <td class="py-4 text-white">Ransomware</td>
+                                    <td class="py-4 text-gray-300">185.234.72.xx (Russia)</td>
+                                    <td class="py-4 text-gray-300">Acme Corp</td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-full text-xs">Critical</span></td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">Blocked</span></td>
+                                    <td class="py-4 text-gray-400">2 min ago</td>
+                                    <td class="py-4"><button class="text-cyber-400 hover:text-cyber-300">Analyze</button></td>
+                                </tr>
+                                <tr class="border-b border-gray-800">
+                                    <td class="py-4 font-mono text-cyber-400">TH-2026-0846</td>
+                                    <td class="py-4 text-white">Phishing</td>
+                                    <td class="py-4 text-gray-300">94.156.xx.xx (China)</td>
+                                    <td class="py-4 text-gray-300">Global Finance</td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs">High</span></td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">Blocked</span></td>
+                                    <td class="py-4 text-gray-400">8 min ago</td>
+                                    <td class="py-4"><button class="text-cyber-400 hover:text-cyber-300">Analyze</button></td>
+                                </tr>
+                                <tr class="border-b border-gray-800">
+                                    <td class="py-4 font-mono text-cyber-400">TH-2026-0845</td>
+                                    <td class="py-4 text-white">DDoS</td>
+                                    <td class="py-4 text-gray-300">Multiple (Botnet)</td>
+                                    <td class="py-4 text-gray-300">Media Group</td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-full text-xs">Critical</span></td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-xs">Mitigating</span></td>
+                                    <td class="py-4 text-gray-400">15 min ago</td>
+                                    <td class="py-4"><button class="text-cyber-400 hover:text-cyber-300">Analyze</button></td>
+                                </tr>
+                                <tr class="border-b border-gray-800">
+                                    <td class="py-4 font-mono text-cyber-400">TH-2026-0844</td>
+                                    <td class="py-4 text-white">SQL Injection</td>
+                                    <td class="py-4 text-gray-300">45.89.xx.xx (Ukraine)</td>
+                                    <td class="py-4 text-gray-300">E-Commerce Plus</td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs">High</span></td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">Blocked</span></td>
+                                    <td class="py-4 text-gray-400">23 min ago</td>
+                                    <td class="py-4"><button class="text-cyber-400 hover:text-cyber-300">Analyze</button></td>
+                                </tr>
+                                <tr class="border-b border-gray-800">
+                                    <td class="py-4 font-mono text-cyber-400">TH-2026-0843</td>
+                                    <td class="py-4 text-white">Brute Force</td>
+                                    <td class="py-4 text-gray-300">103.45.xx.xx (Vietnam)</td>
+                                    <td class="py-4 text-gray-300">TechStart Inc</td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-xs">Medium</span></td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">Blocked</span></td>
+                                    <td class="py-4 text-gray-400">45 min ago</td>
+                                    <td class="py-4"><button class="text-cyber-400 hover:text-cyber-300">Analyze</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 font-mono text-cyber-400">TH-2026-0842</td>
+                                    <td class="py-4 text-white">Malware</td>
+                                    <td class="py-4 text-gray-300">Email attachment</td>
+                                    <td class="py-4 text-gray-300">HealthLink</td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-full text-xs">Critical</span></td>
+                                    <td class="py-4"><span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs">Investigating</span></td>
+                                    <td class="py-4 text-gray-400">1 hour ago</td>
+                                    <td class="py-4"><button class="text-cyber-400 hover:text-cyber-300">Analyze</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Attack Origins Chart
+        const originsCtx = document.getElementById('originsChart').getContext('2d');
+        new Chart(originsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Russia', 'China', 'USA', 'Brazil', 'India', 'Iran', 'N.Korea', 'Other'],
+                datasets: [{
+                    label: 'Attack Count',
+                    data: [2847, 2156, 1243, 987, 756, 654, 432, 1823],
+                    backgroundColor: [
+                        '#ef4444',
+                        '#f97316',
+                        '#3b82f6',
+                        '#22c55e',
+                        '#8b5cf6',
+                        '#ec4899',
+                        '#f59e0b',
+                        '#6b7280'
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(75, 85, 99, 0.3)' },
+                        ticks: { color: '#9ca3af' }
+                    },
+                    y: {
+                        grid: { color: 'rgba(75, 85, 99, 0.3)' },
+                        ticks: { color: '#9ca3af' }
+                    }
+                }
+            }
+        });
+
+        // Attack Types Chart
+        const typesCtx = document.getElementById('attackTypesChart').getContext('2d');
+        new Chart(typesCtx, {
+            type: 'polarArea',
+            data: {
+                labels: ['Malware', 'Phishing', 'DDoS', 'Ransomware', 'SQL Injection', 'XSS', 'Brute Force'],
+                datasets: [{
+                    data: [35, 28, 18, 12, 8, 6, 5],
+                    backgroundColor: [
+                        'rgba(239, 68, 68, 0.7)',
+                        'rgba(249, 115, 22, 0.7)',
+                        'rgba(6, 182, 212, 0.7)',
+                        'rgba(139, 92, 246, 0.7)',
+                        'rgba(236, 72, 153, 0.7)',
+                        'rgba(34, 197, 94, 0.7)',
+                        'rgba(245, 158, 11, 0.7)'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#9ca3af', usePointStyle: true, padding: 12 }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
